@@ -1,0 +1,76 @@
+<?php
+
+namespace App\Controllers;
+
+class Incident extends BaseController
+{
+
+    public function internet()
+    {
+
+        session()->set([
+
+            'internet'=>'Offline',
+
+            'incident'=>true
+
+        ]);
+
+        return redirect()->to('/');
+
+    }
+
+    public function server()
+    {
+
+        session()->set([
+
+            'server'=>'Down',
+
+            'database'=>'Offline',
+
+            'incident'=>true
+
+        ]);
+
+        return redirect()->to('/');
+
+    }
+
+    public function power()
+    {
+
+        session()->set([
+
+            'office'=>'Power Failure',
+
+            'incident'=>true
+
+        ]);
+
+        return redirect()->to('/');
+
+    }
+
+    public function recover()
+    {
+
+        session()->set([
+
+            'server'=>'Running',
+
+            'database'=>'Connected',
+
+            'internet'=>'Connected',
+
+            'office'=>'Open',
+
+            'incident'=>false
+
+        ]);
+
+        return redirect()->to('/');
+
+    }
+
+}
